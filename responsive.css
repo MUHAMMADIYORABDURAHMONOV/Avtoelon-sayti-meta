@@ -1,0 +1,49 @@
+@media (max-width: 1199.98px) {
+  .main-navbar .navbar-collapse { margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid var(--border-color); }
+  .main-navbar .navbar-nav { gap: 0.3rem; margin-bottom: 0.85rem !important; }
+  .main-navbar .nav-link { padding: 0.65rem 0.85rem; }
+  .nav-right-controls { padding-top: 0.5rem; border-top: 1px solid var(--border-color); gap: 0.65rem !important; }
+  #guestAuthControls { width: 100%; display: grid !important; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  #guestAuthControls .btn, #userProfileDropdownBtn { min-height: 42px; width: 100%; justify-content: center; }
+  .lang-select { width: 100%; min-height: 42px; }
+}
+
+@media (max-width: 991.98px) {
+  .hero-split-section { padding: 2.2rem 0 2rem; }
+  .categories-section, .cars-section, .conditions-section, .faq-section, .about-section, .contact-section { padding: 2.8rem 0; }
+  .search-panel-card { padding: 1.15rem; border-radius: 16px; }
+  .detail-thumb-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 767.98px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .brand-title { font-size: 1.05rem; }
+  .hero-split-title { font-size: 1.65rem; }
+  .hero-subtitle { font-size: 0.94rem; }
+  .search-panel-card { padding: 1rem; }
+  .form-control, .form-select, .btn { min-height: 44px; }
+  .form-control-sm, .form-select-sm, .btn-sm { min-height: 38px; }
+  .car-quick-btn { width: 38px; height: 38px; }
+  .detail-specs-list { grid-template-columns: 1fr; }
+  .detail-thumb-grid { grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+  .lightbox-nav-btn { width: 38px; height: 38px; }
+  .lightbox-nav-btn.prev-btn { left: 6px; }
+  .lightbox-nav-btn.next-btn { right: 6px; }
+  .compare-floating-bar { padding: 0.65rem 0.5rem; }
+  .compare-floating-bar .container { flex-direction: column; align-items: stretch !important; text-align: center; }
+  .compare-floating-bar .d-flex.gap-2:last-child { justify-content: center; }
+  .contact-form-card, .about-highlight-panel, .condition-card, .contact-branch-card { padding: 1.2rem; }
+  .site-footer { padding: 2.5rem 0 1.5rem; }
+}
+
+@media (max-width: 575.98px) {
+  .hero-metrics-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 420px) {
+  .brand-logo-mark svg { width: 28px; height: 28px; }
+  .brand-title { font-size: 0.96rem; }
+  .car-card-footer-btns { grid-template-columns: 1fr; }
+  .detail-thumb-grid { grid-template-columns: repeat(2, 1fr); }
+  .sell-preview-thumb { width: 70px; height: 52px; }
+}

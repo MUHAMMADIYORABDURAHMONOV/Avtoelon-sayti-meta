@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AVTOELON UZ — O‘zbekistondagi zamonaviy va ishonchli avtomobil sotish va sotib olish platformasi.">
+  <title>AVTOELON UZ — Avtomobil Marketplace</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky-top site-header">
+    <nav class="navbar navbar-expand-xl main-navbar" aria-label="Main navigation">
+      <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#heroSection">
+          <span class="brand-logo-mark" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="9" fill="currentColor" class="logo-bg"/>
+              <path d="M8 22L10.8 14.5C11.3 13.2 12.5 12.3 13.9 12.3H22.1C23.5 12.3 24.7 13.2 25.2 14.5L28 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="logo-stroke"/>
+              <path d="M7 22H29V24.5C29 25.3 28.3 26 27.5 26H25.5C24.7 26 24 25.3 24 24.5V23.8H12V24.5C12 25.3 11.3 26 10.5 26H8.5C7.7 26 7 25.3 7 24.5V22Z" fill="currentColor" class="logo-stroke"/>
+              <circle cx="11.5" cy="19.5" r="1.4" fill="currentColor" class="logo-stroke"/>
+              <circle cx="24.5" cy="19.5" r="1.4" fill="currentColor" class="logo-stroke"/>
+            </svg>
+          </span>
+          <span class="brand-text-wrap">
+            <span class="brand-title">AVTOELON</span>
+            <span class="brand-badge">UZ</span>
+          </span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 d-xl-none">
+          <button type="button" class="btn btn-icon-control theme-toggle-btn" aria-label="Toggle theme" title="Tungi / Kunduzgi rejim">
+            <i class="bi bi-moon-stars"></i>
+          </button>
+          <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarContent" aria-controls="mainNavbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="mainNavbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-xl-0 align-items-xl-center gap-xl-1">
+            <li class="nav-item"><a class="nav-link active" href="#heroSection" data-i18n="nav_home">Bosh sahifa</a></li>
+            <li class="nav-item"><a class="nav-link" href="#carsSection" data-i18n="nav_cars">Mashinalar</a></li>
+            <li class="nav-item"><a class="nav-link" href="#categoriesSection" data-i18n="nav_categories">Kategoriyalar</a></li>
+            <li class="nav-item"><a class="nav-link nav-sell-link" href="#" data-bs-toggle="modal" data-bs-target="#sellCarModal" data-i18n="nav_sell">Mashina sotish</a></li>
+            <li class="nav-item">
+              <a class="nav-link d-flex align-items-center gap-1" href="#" id="navFavoritesBtn" data-bs-toggle="modal" data-bs-target="#favoritesModal">
+                <span data-i18n="nav_favorites">Sevimlilar</span>
+                <span class="badge rounded-pill nav-count-badge" id="favoritesCountBadge">0</span>
+              </a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#aboutSection" data-i18n="nav_about">Biz haqimizda</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contactSection" data-i18n="nav_contact">Aloqa</a></li>
+          </ul>
+
+          <div class="d-flex flex-column flex-xl-row align-items-stretch align-items-xl-center gap-2 nav-right-controls">
+            <div class="lang-select-wrap">
+              <select id="languageSelect" class="form-select form-select-sm lang-select" aria-label="Language selector">
+                <option value="uz">O‘zbek 🇺🇿</option>
+                <option value="en">English 🇬🇧</option>
+                <option value="ru">Русский 🇷🇺</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-icon-control theme-toggle-btn d-none d-xl-inline-flex" id="themeToggleBtn" aria-label="Toggle theme" title="Tungi / Kunduzgi rejim">
+              <i class="bi bi-moon-stars"></i>
+            </button>
+
+            <div class="d-flex align-items-center gap-2" id="guestAuthControls">
+              <button type="button" class="btn btn-outline-mono btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal" data-i18n="nav_login">Kirish</button>
+              <button type="button" class="btn btn-solid-mono btn-sm" data-bs-toggle="modal" data-bs-target="#registerModal" data-i18n="nav_register">Ro‘yxatdan o‘tish</button>
+            </div>
+
+            <div class="dropdown d-none" id="userAuthControls">
+              <button class="btn btn-outline-mono btn-sm dropdown-toggle d-flex align-items-center gap-2" type="button" id="userProfileDropdownBtn" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle"></i>
+                <span id="navUserName">Foydalanuvchi</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end custom-dropdown-menu" aria-labelledby="userProfileDropdownBtn">
+                <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#profileModal"><i class="bi bi-person-vcard me-2"></i><span data-i18n="nav_profile">Profilim</span></a></li>
+                <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#sellCarModal"><i class="bi bi-plus-circle me-2"></i><span data-i18n="nav_sell">Mashina sotish</span></a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i><span data-i18n="nav_logout">Chiqish</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO & FEATURED SECTION ================= -->
+    <section id="heroSection" class="hero-section hero-split-section">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5">
+            <h1 class="hero-split-title"><span data-i18n="hero_title">Tez va ishonchli: 60 dan ortiq avtomobillar</span></h1>
+            <p class="hero-subtitle mb-4" data-i18n="hero_subtitle">Tekshirilgan e’lonlar, qulay taqqoslash tizimi va bir zumda e’lon joylashtirish imkoniyati.</p>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <a href="#carsSection" class="btn btn-solid-mono px-4 py-2" data-i18n="btn_view_all_cars">Barcha mashinalarni ko‘rish</a>
+              <button type="button" class="btn btn-outline-mono px-4 py-2" data-bs-toggle="modal" data-bs-target="#sellCarModal" data-i18n="btn_sell_car_upper">MASHINA SOTISH</button>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <a href="https://wa.me/998712005500" target="_blank" rel="noopener noreferrer" class="btn btn-outline-mono btn-sm px-3 py-2 d-inline-flex align-items-center gap-2"><i class="bi bi-whatsapp text-success"></i><span>WhatsApp</span></a>
+              <a href="https://t.me/avtoelonuz" target="_blank" rel="noopener noreferrer" class="btn btn-outline-mono btn-sm px-3 py-2 d-inline-flex align-items-center gap-2"><i class="bi bi-telegram text-primary"></i><span>Telegram</span></a>
+            </div>
+            <div class="hero-metrics-grid pt-3 border-top">
+              <div class="hero-metric-item"><strong id="totalCarsStat">75+</strong><span data-i18n="stat_cars">Avtomobillar</span></div>
+              <div class="hero-metric-item"><strong>19</strong><span data-i18n="stat_brands">Jahon markalari</span></div>
+              <div class="hero-metric-item"><strong>12</strong><span data-i18n="stat_regions">Hududlar</span></div>
+              <div class="hero-metric-item"><strong>24/7</strong><span data-i18n="stat_support">Tezkor aloqa</span></div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="small fw-semibold text-muted-custom" data-i18n="hero_popular_models">Ommabop modellar</span>
+              <a href="#carsSection" class="small fw-bold text-decoration-none" data-i18n="hero_all_models_link">Barcha modellar &rarr;</a>
+            </div>
+            <div class="row g-3" id="heroFeaturedGrid"></div>
+          </div>
+        </div>
+
+        <div class="search-panel-card mt-4">
+          <form id="searchFilterForm" novalidate>
+            <div class="row g-2 g-md-3 align-items-end">
+              <div class="col-6 col-md-4 col-lg-2"><label for="filterBrand" class="form-label" data-i18n="label_brand">Marka</label><select id="filterBrand" class="form-select"><option value="" data-i18n="opt_all_brands">Barcha markalar</option></select></div>
+              <div class="col-6 col-md-4 col-lg-2"><label for="filterModel" class="form-label" data-i18n="label_model">Model</label><input type="text" id="filterModel" class="form-control" placeholder="Malibu, X5, Camry" data-i18n-placeholder="ph_model"></div>
+              <div class="col-6 col-md-4 col-lg-2"><label for="filterPriceMin" class="form-label" data-i18n="label_price_min">Narx dan ($)</label><input type="number" id="filterPriceMin" class="form-control" min="0" placeholder="5000"></div>
+              <div class="col-6 col-md-4 col-lg-2"><label for="filterPriceMax" class="form-label" data-i18n="label_price_max">Narx gacha ($)</label><input type="number" id="filterPriceMax" class="form-control" min="0" placeholder="150000"></div>
+              <div class="col-6 col-md-4 col-lg-2"><label for="filterCity" class="form-label" data-i18n="label_city">Shahar</label><select id="filterCity" class="form-select"><option value="" data-i18n="opt_all_cities">Barcha shaharlar</option></select></div>
+              <div class="col-6 col-md-4 col-lg-2 d-flex gap-2">
+                <button type="submit" class="btn btn-solid-mono flex-grow-1" id="applyFiltersBtn"><i class="bi bi-search me-1"></i><span data-i18n="btn_search">Qidirish</span></button>
+                <button type="button" class="btn btn-outline-mono" id="resetFiltersBtn" title="Tozalash"><i class="bi bi-arrow-counterclockwise"></i></button>
+              </div>
+              <div class="col-6 col-md-3 col-lg-2"><label for="filterYearMin" class="form-label" data-i18n="label_year_min">Yil dan</label><input type="number" id="filterYearMin" class="form-control form-control-sm" min="1990" max="2026" placeholder="2015"></div>
+              <div class="col-6 col-md-3 col-lg-2"><label for="filterYearMax" class="form-label" data-i18n="label_year_max">Yil gacha</label><input type="number" id="filterYearMax" class="form-control form-control-sm" min="1990" max="2026" placeholder="2026"></div>
+              <div class="col-6 col-md-3 col-lg-2"><label for="filterMileageMax" class="form-label" data-i18n="label_mileage_max">Yurgan km gacha</label><input type="number" id="filterMileageMax" class="form-control form-control-sm" min="0" placeholder="150000"></div>
+              <div class="col-6 col-md-3 col-lg-2"><label for="filterFuel" class="form-label" data-i18n="label_fuel">Yoqilg‘i turi</label><select id="filterFuel" class="form-select form-select-sm"></select></div>
+              <div class="col-4 col-md-4 col-lg-1"><label for="filterTransmission" class="form-label" data-i18n="label_transmission">Uzatma</label><select id="filterTransmission" class="form-select form-select-sm"></select></div>
+              <div class="col-4 col-md-4 col-lg-1"><label for="filterColor" class="form-label" data-i18n="label_color">Rangi</label><select id="filterColor" class="form-select form-select-sm"></select></div>
+              <div class="col-4 col-md-4 col-lg-2">
+                <label for="sortSelect" class="form-label" data-i18n="label_sort">Saralash</label>
+                <select id="sortSelect" class="form-select form-select-sm">
+                  <option value="default" data-i18n="sort_default">Standart tartib</option>
+                  <option value="price_asc" data-i18n="sort_price_asc">Eng arzonidan</option>
+                  <option value="price_desc" data-i18n="sort_price_desc">Eng qimmatidan</option>
+                  <option value="year_desc" data-i18n="sort_year_desc">Yangi mashinalar</option>
+                  <option value="year_asc" data-i18n="sort_year_asc">Eski mashinalar</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORIES SECTION ================= -->
+    <section id="categoriesSection" class="categories-section">
+      <div class="container">
+        <div class="section-header d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <span class="section-kicker" data-i18n="cat_kicker">KUZOV VA YOQILG‘I BO‘YICHA</span>
+            <h2 class="section-title" data-i18n="cat_title">Kategoriyalar</h2>
+          </div>
+          <button type="button" class="btn btn-outline-mono btn-sm" id="clearCategoryBtn" data-i18n="btn_show_all">Barchasini ko‘rsatish</button>
+        </div>
+        <div class="row g-3" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= CARS CATALOG SECTION ================= -->
+    <section id="carsSection" class="cars-section">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+          <div class="quick-filter-pills" id="quickFilterPills">
+            <button type="button" class="pill-filter-btn active" data-quick="all" data-i18n="pill_all">Barchasi</button>
+            <button type="button" class="pill-filter-btn" data-quick="under25k" data-i18n="pill_under25k">$25 000 gacha</button>
+            <button type="button" class="pill-filter-btn" data-quick="suv" data-i18n="pill_suv">Krossover / SUV</button>
+            <button type="button" class="pill-filter-btn" data-quick="hybrid_ev" data-i18n="pill_hybrid_ev">Gibrid / Elektro</button>
+            <button type="button" class="pill-filter-btn" data-quick="chevrolet">Chevrolet</button>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="catalog-count-tag fw-bold" id="catalogResultCount">(75)</span>
+            <button type="button" class="btn btn-outline-mono btn-sm d-flex align-items-center gap-2" id="openCompareModalBtn" data-bs-toggle="modal" data-bs-target="#compareModal">
+              <i class="bi bi-arrow-left-right"></i>
+              <span data-i18n="btn_compare_list">Taqqoslash</span>
+              <span class="badge rounded-pill nav-count-badge" id="compareCountBadge">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-trust-strip mb-4">
+          <span><strong>5.0</strong> <i class="bi bi-star-fill text-warning"></i> <span data-i18n="trust_yandex">Yandex Xaritalar · 100+ izoh</span></span>
+          <span class="trust-divider">|</span>
+          <span><strong>4.8</strong> <i class="bi bi-star-fill text-warning"></i> <span data-i18n="trust_google">Google Maps · 58+ izoh</span></span>
+          <span class="trust-divider">|</span>
+          <span data-i18n="trust_verified">75+ tekshirilgan avtomobil</span>
+          <span class="trust-divider">|</span>
+          <span data-i18n="trust_uzb">O‘zbekiston bo‘ylab</span>
+        </div>
+
+        <div class="row g-3 g-md-4" id="carsGrid"></div>
+
+        <div class="empty-state-box d-none" id="emptyCatalogState">
+          <i class="bi bi-car-front empty-state-icon"></i>
+          <h4 data-i18n="empty_title">Mos avtomobil topilmadi</h4>
+          <p data-i18n="empty_desc">Qidiruv parametrlarini o‘zgartirib ko‘ring yoki filtrlarni tozalang.</p>
+          <button type="button" class="btn btn-solid-mono" id="emptyResetBtn" data-i18n="btn_reset">Tozalash</button>
+        </div>
+
+        <nav class="mt-5 d-flex justify-content-center" aria-label="Cars pagination">
+          <ul class="pagination custom-pagination" id="carsPagination"></ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ================= CONDITIONS & SERVICES SECTION ================= -->
+    <section id="conditionsSection" class="conditions-section">
+      <div class="container">
+        <span class="section-kicker" data-i18n="cond_kicker">SHARTLAR</span>
+        <h2 class="section-title mb-4" data-i18n="cond_title">Xarid shartlari va xizmatlar</h2>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="condition-card">
+              <h4 class="condition-card-title" data-i18n="cond_left_title">Xaridor va sotuvchiga talablar</h4>
+              <ul class="condition-list">
+                <li><span class="cond-dot cond-dot-purple"></span><div><strong data-i18n="cond_l1_title">Hujjatlar — pasport va tex-pasport</strong><p data-i18n="cond_l1_desc">Notarius orqali 15–30 daqiqada rasmiylashtirish</p></div></li>
+                <li><span class="cond-dot cond-dot-purple"></span><div><strong data-i18n="cond_l2_title">To‘liq texnik tekshiruv</strong><p data-i18n="cond_l2_desc">Kraska, dvigatel va yurish qismi kafolatlangan tekshiruvi</p></div></li>
+                <li><span class="cond-dot cond-dot-purple"></span><div><strong data-i18n="cond_l3_title">Shaffof kelishuv</strong><p data-i18n="cond_l3_desc">Vositachilarsiz, to‘g‘ridan-to‘g‘ri sotuvchi bilan narx kelishuvi</p></div></li>
+                <li><span class="cond-dot cond-dot-purple"></span><div><strong data-i18n="cond_l4_title">Butun O‘zbekiston bo‘ylab</strong><p data-i18n="cond_l4_desc">Barcha 12 ta hududdan tekshirilgan avtomobillar</p></div></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="condition-card">
+              <h4 class="condition-card-title" data-i18n="cond_right_title">Qo‘shimcha xizmatlar</h4>
+              <ul class="condition-list">
+                <li><span class="cond-dot cond-dot-orange"></span><div><strong data-i18n="cond_r1">Avtokredit va lizing maslahati</strong></div></li>
+                <li><span class="cond-dot cond-dot-orange"></span><div><strong data-i18n="cond_r2">OSAGO va KASKO sug‘urta rasmiylashtirish</strong></div></li>
+                <li><span class="cond-dot cond-dot-orange"></span><div><strong data-i18n="cond_r3">Radar-detektor va videoregistrator</strong></div></li>
+                <li><span class="cond-dot cond-dot-orange"></span><div><strong data-i18n="cond_r4">Qo‘shimcha ishonchnoma (doverennost)</strong></div></li>
+              </ul>
+              <p class="condition-note mb-0 mt-3" data-i18n="cond_right_note">Qo‘shimcha xizmatlarni ariza qoldirgandan so‘ng darhol qo‘shishingiz mumkin — mutaxassisimiz narxini hisoblab beradi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ SECTION ================= -->
+    <section id="faqSection" class="faq-section">
+      <div class="container">
+        <span class="section-kicker" data-i18n="faq_kicker">SAVOLLAR</span>
+        <h2 class="section-title mb-4" data-i18n="faq_title">Ko‘p beriladigan savollar</h2>
+        <div class="accordion custom-faq-accordion" id="faqAccordion">
+          <div class="accordion-item faq-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1"><span data-i18n="faq_q1">Avtomobil sotib olish yoki e’lon berish uchun qanday hujjatlar kerak?</span></button></h2><div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq_a1">Sotuvchi uchun avtomobil tex-pasporti va shaxsni tasdiqlovchi hujjat (pasport/ID-karta) kifoya. Notarial rasmiylashtirish 15–30 daqiqa davom etadi.</div></div></div>
+          <div class="accordion-item faq-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2"><span data-i18n="faq_q2">Mashina holati va kraskasi qanday tekshiriladi?</span></button></h2><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq_a2">Har bir e’londa yurgan kilometr va kraska holati ko‘rsatiladi. Xarid qilishdan oldin mustaqil avtoservisda diagnostikadan o‘tkazish tavsiya etiladi.</div></div></div>
+          <div class="accordion-item faq-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3"><span data-i18n="faq_q3">Saytga e’lon joylashtirish bepulmi?</span></button></h2><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq_a3">Ha, MASHINA SOTISH tugmasi orqali 5–6 tagacha rasm yuklab e’lon joylashtirish bepul va bir zumda katalogda chiqadi.</div></div></div>
+          <div class="accordion-item faq-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4"><span data-i18n="faq_q4">Avtokredit yoki bo‘lib to‘lash imkoniyati bormi?</span></button></h2><div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq_a4">Ko‘plab sotuvchilar va hamkor banklar orqali avtokredit yoki lizing asosida xarid qilish mumkin.</div></div></div>
+          <div class="accordion-item faq-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5"><span data-i18n="faq_q5">Sotuvchi bilan qanday bog‘lanish mumkin?</span></button></h2><div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq_a5">Har bir mashina kartasida qo‘ng‘iroq qilish tugmasi, batafsil oynasida esa telefon va Telegram tugmasi mavjud.</div></div></div>
+          <div class="accordion-item faq-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6"><span data-i18n="faq_q6">Sevimlilar va taqqoslash ro‘yxati saqlanib qoladimi?</span></button></h2><div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq_a6">Ha, sevimlilar, taqqoslash ro‘yxati (3 tagacha), tanlangan til va tungi/kunduzgi rejim brauzerda saqlanadi.</div></div></div>
+          <div class="accordion-item faq-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7"><span data-i18n="faq_q7">Platforma ish vaqti qanday?</span></button></h2><div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq_a7">AVTOELON UZ sayti 24/7 rejimida uzluksiz ishlaydi.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="aboutSection" class="about-section">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <span class="section-kicker" data-i18n="about_kicker">ISHONCHLI PLATFORM</span>
+            <h2 class="section-title" data-i18n="about_title">Nega aynan AVTOELON UZ?</h2>
+            <p class="about-lead" data-i18n="about_desc">AVTOELON UZ — O‘zbekistonda avtomobil sotib olish va sotishni maksimal darajada shaffof, tez va qulay qilish uchun yaratilgan zamonaviy raqamli avtobozor.</p>
+            <div class="row g-3 mt-2">
+              <div class="col-sm-6"><div class="about-feature-card"><i class="bi bi-shield-check"></i><h5 data-i18n="about_f1_title">Aniq ma’lumotlar</h5><p data-i18n="about_f1_desc">Har bir avtomobilning yurgan km, kraska holati va texnik ko‘rsatkichlari aniq ko‘rsatiladi.</p></div></div>
+              <div class="col-sm-6"><div class="about-feature-card"><i class="bi bi-sliders"></i><h5 data-i18n="about_f2_title">Aqlli qidiruv va taqqoslash</h5><p data-i18n="about_f2_desc">Bir vaqtning o‘zida 3 tagacha avtomobilni yonma-yon taqqoslang.</p></div></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="about-highlight-panel">
+              <div class="about-highlight-item"><span class="highlight-num">01</span><div><h5 data-i18n="about_s1_title">Tezkor e’lon joylashtirish</h5><p data-i18n="about_s1_desc">Mashinangiz rasmlarini yuklang va bir necha daqiqada minglab xaridorlarga yetkazing.</p></div></div>
+              <div class="about-highlight-item"><span class="highlight-num">02</span><div><h5 data-i18n="about_s2_title">To‘g‘ridan-to‘g‘ri aloqa</h5><p data-i18n="about_s2_desc">Vositachilarsiz, telefon yoki Telegram orqali sotuvchi bilan bog‘laning.</p></div></div>
+              <div class="about-highlight-item"><span class="highlight-num">03</span><div><h5 data-i18n="about_s3_title">3 tilda qulay interfeys</h5><p data-i18n="about_s3_desc">O‘zbek, English va Русский tillarida kunduzgi hamda tungi rejimda ishlang.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contactSection" class="contact-section">
+      <div class="container">
+        <span class="section-kicker" data-i18n="contact_kicker">BIZ BILAN BOG‘LANING</span>
+        <h2 class="section-title mb-4" data-i18n="contact_title">Kontaktlar</h2>
+        <div class="row g-4 mb-5">
+          <div class="col-lg-4">
+            <div class="contact-branch-card">
+              <div class="branch-card-label" data-i18n="contact_unified_label">Yagona raqam</div>
+              <a href="tel:+998712005500" class="branch-main-phone">+998 71 200 55 00</a>
+              <p class="branch-subtext" data-i18n="contact_247">Qo‘ng‘iroq va arizalar — kunu tun, 24/7</p>
+              <div class="branch-social-row mt-auto">
+                <a href="https://wa.me/998712005500" target="_blank" rel="noopener noreferrer" class="branch-social-btn" aria-label="WhatsApp"><i class="bi bi-whatsapp text-success"></i></a>
+                <a href="https://t.me/avtoelonuz" target="_blank" rel="noopener noreferrer" class="branch-social-btn" aria-label="Telegram"><i class="bi bi-telegram text-primary"></i></a>
+                <a href="https://instagram.com/avtoelonuz" target="_blank" rel="noopener noreferrer" class="branch-social-btn" aria-label="Instagram"><i class="bi bi-instagram text-danger"></i></a>
+                <a href="https://facebook.com/avtoelonuz" target="_blank" rel="noopener noreferrer" class="branch-social-btn" aria-label="Facebook"><i class="bi bi-facebook text-primary"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="contact-branch-card">
+              <div class="branch-card-label" data-i18n="branch_nukus_title">Filial «Nukus»</div>
+              <div class="branch-address" data-i18n="branch_nukus_addr">Toshkent, Nukus ko‘chasi, 5</div>
+              <p class="branch-subtext mb-2" data-i18n="contact_247">Qo‘ng‘iroq va arizalar — 24/7</p>
+              <a href="tel:+998944220550" class="branch-phone-link mb-3">+998 94 422 05 50</a>
+              <div class="d-flex flex-wrap gap-2 mt-auto">
+                <a href="https://yandex.uz/maps/?text=Toshkent%20Nukus%205" target="_blank" rel="noopener noreferrer" class="btn btn-outline-mono btn-sm px-3" data-i18n="btn_yandex_maps">Yandex Xaritalar</a>
+                <a href="https://maps.google.com/?q=Tashkent+Nukus+5" target="_blank" rel="noopener noreferrer" class="btn btn-outline-mono btn-sm px-3">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="contact-branch-card">
+              <div class="branch-card-label" data-i18n="branch_besh_title">Filial «Beshag‘ach»</div>
+              <div class="branch-address" data-i18n="branch_besh_addr">Toshkent, Beshag‘ach, M. G‘afurov ko‘chasi, 165</div>
+              <p class="branch-subtext mb-2" data-i18n="contact_247">Qo‘ng‘iroq va arizalar — 24/7</p>
+              <a href="tel:+998931780300" class="branch-phone-link mb-3">+998 93 178 03 00</a>
+              <div class="d-flex flex-wrap gap-2 mt-auto">
+                <a href="https://yandex.uz/maps/?text=Toshkent%20Beshagach%20165" target="_blank" rel="noopener noreferrer" class="btn btn-outline-mono btn-sm px-3" data-i18n="btn_yandex_maps">Yandex Xaritalar</a>
+                <a href="https://maps.google.com/?q=Tashkent+Beshagach+165" target="_blank" rel="noopener noreferrer" class="btn btn-outline-mono btn-sm px-3">Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <form id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-4"><label for="contactName" class="form-label" data-i18n="form_name">Ismingiz</label><input type="text" id="contactName" class="form-control" required placeholder="Alisher" data-i18n-placeholder="ph_name"></div>
+              <div class="col-md-4"><label for="contactPhone" class="form-label" data-i18n="form_phone">Telefon raqam</label><input type="tel" id="contactPhone" class="form-control" required placeholder="+998 90 123 45 67"></div>
+              <div class="col-md-4"><label for="contactEmail" class="form-label" data-i18n="form_email">Email</label><input type="email" id="contactEmail" class="form-control" required placeholder="name@example.com"></div>
+              <div class="col-12"><label for="contactMessage" class="form-label" data-i18n="form_message">Xabar</label><textarea id="contactMessage" rows="3" class="form-control" required placeholder="Xabaringizni yozing..." data-i18n-placeholder="ph_message"></textarea></div>
+              <div class="col-12"><button type="submit" class="btn btn-solid-mono px-4 py-2" data-i18n="btn_send_message">Xabar yuborish</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="compare-floating-bar d-none" id="compareFloatingBar">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2"><i class="bi bi-arrow-left-right"></i><span id="compareBarText">Taqqoslash uchun tanlangan: 0/3</span></div>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-outline-light btn-sm" id="clearCompareBtn" data-i18n="btn_clear">Tozalash</button>
+        <button type="button" class="btn btn-light btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#compareModal" data-i18n="btn_compare_now">Taqqoslashni ko‘rish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom footer-top-row justify-content-between">
+        <div class="col-lg-5">
+          <a class="navbar-brand d-inline-flex align-items-center gap-2 mb-3" href="#heroSection">
+            <span class="brand-logo-mark" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="36" height="36" rx="9" fill="currentColor" class="logo-bg"/>
+                <path d="M8 22L10.8 14.5C11.3 13.2 12.5 12.3 13.9 12.3H22.1C23.5 12.3 24.7 13.2 25.2 14.5L28 22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="logo-stroke"/>
+                <path d="M7 22H29V24.5C29 25.3 28.3 26 27.5 26H25.5C24.7 26 24 25.3 24 24.5V23.8H12V24.5C12 25.3 11.3 26 10.5 26H8.5C7.7 26 7 25.3 7 24.5V22Z" fill="currentColor" class="logo-stroke"/>
+              </svg>
+            </span>
+            <span class="brand-text-wrap"><span class="brand-title">AVTOELON</span><span class="brand-badge">UZ</span></span>
+          </a>
+          <p class="footer-about-text" data-i18n="footer_about">AVTOELON UZ — O‘zbekistondagi zamonaviy avtomobil savdo platformasi. Tekshirilgan e’lonlar, qulay qidiruv va taqqoslash.</p>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h6 class="footer-heading text-uppercase" data-i18n="footer_nav">AVTOPARK</h6>
+          <ul class="footer-links">
+            <li><a href="#carsSection" data-i18n="btn_view_all_cars">Barcha avtomobillar</a></li>
+            <li><a href="#conditionsSection" data-i18n="cond_kicker">Shartlar</a></li>
+            <li><a href="#faqSection" data-i18n="faq_kicker">Savollar</a></li>
+            <li><a href="#aboutSection" data-i18n="nav_about">Biz haqimizda</a></li>
+            <li><a href="#" data-bs-toggle="modal" data-bs-target="#termsModal" data-i18n="footer_terms">Foydalanish shartlari</a></li>
+            <li><a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal" data-i18n="footer_privacy">Maxfiylik siyosati</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-5 col-lg-3">
+          <h6 class="footer-heading text-uppercase" data-i18n="footer_contact">KONTAKTLAR</h6>
+          <ul class="footer-links">
+            <li><a href="tel:+998712005500">+998 71 200 55 00</a></li>
+            <li><a href="https://t.me/avtoelonuz" target="_blank" rel="noopener noreferrer">Telegram · @avtoelonuz</a></li>
+            <li><a href="https://wa.me/998944220550" target="_blank" rel="noopener noreferrer">WhatsApp · +998 94 422 05 50</a></li>
+            <li><a href="https://instagram.com/avtoelonuz" target="_blank" rel="noopener noreferrer">Instagram · avtoelon.uz</a></li>
+            <li><a href="https://facebook.com/avtoelonuz" target="_blank" rel="noopener noreferrer">Facebook · avtoelon.uz</a></li>
+            <li><a href="mailto:info@avtoelon.uz">info@avtoelon.uz</a></li>
+            <li class="small text-muted-custom mt-1" data-i18n="contact_247">24/7 ishlaymiz — qo‘ng‘iroq va arizalar kunu tun</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center pt-3 gap-2 footer-bottom-row">
+        <p class="mb-0" data-i18n="footer_copyright">© 2026 AVTOELON UZ. Barcha huquqlar himoyalangan.</p>
+        <p class="mb-0 small text-muted-custom">Tashkent, Uzbekistan</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+  <div class="modal fade" id="carDetailModal" tabindex="-1" aria-labelledby="carDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content custom-modal">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="carDetailModalLabel">Avtomobil ma’lumotlari</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body" id="carDetailBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="imageLightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content lightbox-modal-content">
+        <div class="modal-header border-0"><span class="text-white small" id="lightboxCounter">1 / 6</span><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body text-center position-relative p-2 p-md-4">
+          <button type="button" class="lightbox-nav-btn prev-btn" id="lightboxPrevBtn" aria-label="Previous image"><i class="bi bi-chevron-left"></i></button>
+          <img src="" alt="Car photo" id="lightboxImage" class="img-fluid rounded lightbox-img">
+          <button type="button" class="lightbox-nav-btn next-btn" id="lightboxNextBtn" aria-label="Next image"><i class="bi bi-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="sellCarModal" tabindex="-1" aria-labelledby="sellCarModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content custom-modal">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="sellCarModalLabel" data-i18n="sell_modal_title">Mashina e’lonini joylashtirish</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none" id="sellCarErrorAlert"></div>
+          <form id="sellCarForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6"><label for="sellBrand" class="form-label" data-i18n="label_brand">Marka *</label><select id="sellBrand" class="form-select" required></select></div>
+              <div class="col-md-6"><label for="sellModel" class="form-label" data-i18n="label_model">Model *</label><input type="text" id="sellModel" class="form-control" required placeholder="Malibu 2 Turbo"></div>
+              <div class="col-md-4"><label for="sellPrice" class="form-label" data-i18n="sell_price">Narxi ($) *</label><input type="number" id="sellPrice" class="form-control" required min="500" placeholder="26500"></div>
+              <div class="col-md-4"><label for="sellYear" class="form-label" data-i18n="spec_year">Ishlab chiqarilgan yili *</label><input type="number" id="sellYear" class="form-control" required min="1990" max="2026" placeholder="2023"></div>
+              <div class="col-md-4"><label for="sellMileage" class="form-label" data-i18n="spec_mileage">Yurgan kilometri *</label><input type="number" id="sellMileage" class="form-control" required min="0" placeholder="25000"></div>
+              <div class="col-md-4"><label for="sellColor" class="form-label" data-i18n="label_color">Rangi *</label><select id="sellColor" class="form-select" required></select></div>
+              <div class="col-md-4"><label for="sellEngine" class="form-label" data-i18n="spec_engine">Dvigatel hajmi *</label><input type="text" id="sellEngine" class="form-control" required placeholder="2.0 L"></div>
+              <div class="col-md-4"><label for="sellFuel" class="form-label" data-i18n="label_fuel">Yoqilg‘i turi *</label><select id="sellFuel" class="form-select" required></select></div>
+              <div class="col-md-4"><label for="sellTransmission" class="form-label" data-i18n="label_transmission">Uzatma turi *</label><select id="sellTransmission" class="form-select" required></select></div>
+              <div class="col-md-4"><label for="sellBody" class="form-label" data-i18n="spec_body">Kuzov turi *</label><select id="sellBody" class="form-select" required></select></div>
+              <div class="col-md-4"><label for="sellPaint" class="form-label" data-i18n="spec_paint">Kraska holati *</label><select id="sellPaint" class="form-select" required></select></div>
+              <div class="col-md-4"><label for="sellCity" class="form-label" data-i18n="label_city">Shahar *</label><select id="sellCity" class="form-select" required></select></div>
+              <div class="col-md-4"><label for="sellSellerName" class="form-label" data-i18n="sell_seller_name">Sotuvchi ismi *</label><input type="text" id="sellSellerName" class="form-control" required placeholder="Sardor"></div>
+              <div class="col-md-4"><label for="sellPhone" class="form-label" data-i18n="form_phone">Telefon raqam *</label><input type="tel" id="sellPhone" class="form-control" required placeholder="+998 90 123 45 67"></div>
+              <div class="col-12"><label for="sellDescription" class="form-label" data-i18n="sell_description">Mashina haqida ma’lumot *</label><textarea id="sellDescription" rows="3" class="form-control" required placeholder="Mashina holati, qo‘shimcha jihozlari haqida yozing..." data-i18n-placeholder="ph_sell_desc"></textarea></div>
+              <div class="col-12">
+                <label for="sellImages" class="form-label" data-i18n="sell_images">5–6 ta mashina rasmini yuklang *</label>
+                <input type="file" id="sellImages" class="form-control" accept="image/*" multiple>
+                <div class="form-text" data-i18n="sell_images_hint">Kamida 1 ta (tavsiya etiladi 5–6 ta) rasm tanlang. Agar rasm yuklanmasa, markaga mos rasm avtomatik qo‘yiladi.</div>
+                <div class="d-flex flex-wrap gap-2 mt-2" id="sellImagePreviewList"></div>
+              </div>
+            </div>
+            <div class="mt-4 d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-outline-mono" data-bs-dismiss="modal" data-i18n="btn_cancel">Bekor qilish</button>
+              <button type="submit" class="btn btn-solid-mono" data-i18n="btn_publish_ad">E’lonni joylashtirish</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="favoritesModal" tabindex="-1" aria-labelledby="favoritesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content custom-modal">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="favoritesModalLabel" data-i18n="fav_modal_title">Sevimli avtomobillar</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body" id="favoritesModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="compareModal" tabindex="-1" aria-labelledby="compareModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content custom-modal">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="compareModalLabel" data-i18n="compare_modal_title">Avtomobillarni taqqoslash</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body" id="compareModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content custom-modal">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="loginModalLabel" data-i18n="login_title">Tizimga kirish</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none" id="loginErrorAlert"></div>
+          <form id="loginForm" novalidate>
+            <div class="mb-3"><label for="loginIdentifier" class="form-label" data-i18n="login_identifier">Telefon raqam yoki Email</label><input type="text" id="loginIdentifier" class="form-control" required placeholder="+998 90 123 45 67 / email@mail.uz"></div>
+            <div class="mb-3"><label for="loginPassword" class="form-label" data-i18n="form_password">Parol</label><input type="password" id="loginPassword" class="form-control" required placeholder="••••••••"></div>
+            <button type="submit" class="btn btn-solid-mono w-100 py-2" data-i18n="nav_login">Kirish</button>
+          </form>
+          <div class="text-center mt-3 small"><span data-i18n="login_no_account">Akkauntingiz yo‘qmi?</span> <a href="#" class="fw-semibold" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#registerModal" data-i18n="nav_register">Ro‘yxatdan o‘tish</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content custom-modal">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="registerModalLabel" data-i18n="register_title">Ro‘yxatdan o‘tish</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <div class="alert alert-danger d-none" id="registerErrorAlert"></div>
+          <form id="registerForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6"><label for="regFirstName" class="form-label" data-i18n="reg_first_name">Ism</label><input type="text" id="regFirstName" class="form-control" required placeholder="Aziz"></div>
+              <div class="col-md-6"><label for="regLastName" class="form-label" data-i18n="reg_last_name">Familiya</label><input type="text" id="regLastName" class="form-control" required placeholder="Karimov"></div>
+              <div class="col-12"><label for="regPhone" class="form-label" data-i18n="form_phone">Telefon raqam</label><input type="tel" id="regPhone" class="form-control" required placeholder="+998 90 123 45 67"></div>
+              <div class="col-12"><label for="regEmail" class="form-label" data-i18n="form_email">Email</label><input type="email" id="regEmail" class="form-control" required placeholder="aziz@example.com"></div>
+              <div class="col-md-6"><label for="regPassword" class="form-label" data-i18n="form_password">Parol</label><input type="password" id="regPassword" class="form-control" required minlength="6" placeholder="••••••••"></div>
+              <div class="col-md-6"><label for="regConfirmPassword" class="form-label" data-i18n="reg_confirm_password">Parolni tasdiqlash</label><input type="password" id="regConfirmPassword" class="form-control" required minlength="6" placeholder="••••••••"></div>
+            </div>
+            <button type="submit" class="btn btn-solid-mono w-100 py-2 mt-4" data-i18n="nav_register">Ro‘yxatdan o‘tish</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content custom-modal">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="profileModalLabel" data-i18n="profile_title">Foydalanuvchi profili</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body" id="profileModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content custom-modal">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="termsModalLabel" data-i18n="footer_terms">Foydalanish shartlari</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body"><p data-i18n="terms_p1">AVTOELON UZ platformasidan foydalanish orqali siz e’lonlarda faqat haqiqiy va aniq ma’lumotlarni taqdim etishga rozilik bildirasiz.</p><p data-i18n="terms_p2">Sotuvchi va xaridor o‘rtasidagi kelishuvlar to‘g‘ridan-to‘g‘ri amalga oshiriladi.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content custom-modal">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="privacyModalLabel" data-i18n="footer_privacy">Maxfiylik siyosati</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body"><p data-i18n="privacy_p1">Sizning shaxsiy ma’lumotlaringiz faqat e’lon joylashtirish va xaridorlar bilan aloqa o‘rnatish uchun ishlatiladi.</p><p data-i18n="privacy_p2">Tanlangan til, rejim, sevimli mashinalar va taqqoslash ro‘yxati brauzer localStorage xotirasida saqlanadi.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
